@@ -1,3 +1,7 @@
+<!-- boardrepo-badge:v1 -->
+[![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/7cf1169b-c92e-41a2-95e6-e1611eee0f2a?ref=github-readme)
+<!-- /boardrepo-badge:v1 -->
+
 # Écran rond 1,75" KHEPRI — carte dérivée de la Waveshare ESP32-S3-Touch-AMOLED-1.75-G
 
 Reproduction en KiCad 9 de la carte Waveshare **ESP32-S3-Touch-AMOLED-1.75(-G)** (écran AMOLED rond
