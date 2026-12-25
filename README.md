@@ -1,8 +1,23 @@
+# Écran rond 1,75" KHEPRI — carte dérivée de la Waveshare ESP32-S3-Touch-AMOLED-1.75-G
+
 <!-- boardrepo-badge:v1 -->
 [![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/7cf1169b-c92e-41a2-95e6-e1611eee0f2a?ref=github-readme)
 <!-- /boardrepo-badge:v1 -->
 
-# Écran rond 1,75" KHEPRI — carte dérivée de la Waveshare ESP32-S3-Touch-AMOLED-1.75-G
+> **Révision r26 (25 décembre 2026).** Copie du dossier [`ecran_rond_1.75`](https://github.com/bluesmart-robotics/khepri/tree/main/hardware/BSR%20flight%20power%20module/ecran_rond_1.75) du dépôt principal [khepri](https://github.com/bluesmart-robotics/khepri), version `be0b41d`, qui fait foi. Gerbers, nomenclature et placement : [`fabrication/`](fabrication/). Prototype jamais fabriqué : à faire relire par une personne qualifiée avant de commander.
+
+> ## État r24 (25 décembre 2026) — prévaut sur la suite
+>
+> - **r24** : `BT1` tourné de 180°, ouverture de la pile vers le bord (aucune piste modifiée) ; trou de vis `H3` déplacé en (108,65 ; 82,0), car la tête de vis barrait le passage de la pile.
+>
+> **Fichiers à fabriquer : [`../fabrication/`](https://github.com/bluesmart-robotics/khepri/blob/main/hardware/BSR%20flight%20power%20module/fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+>
+> - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques. Épaisseur **1,0 mm**, finition ENIG (nappe au pas de 0,3 mm).
+> - `J2` : **JST GH 8 broches couchée** (r22), 1 USB_N, 2 USB_P, 3 +5V_IN, 4 GND, 5 IHM_TX, 6 IHM_RX, **7 SPK_P, 8 SPK_N**. Le câble W03 est en Y : broches 1 à 6 vers `J102` de la façade, 7 et 8 vers le haut-parleur unique (Visaton K 28 WP, 8 Ω) placé derrière la façade.
+> - `J5` : supprimé en r22. `TP1` en (116,75 ; 92,25), `TP3` en (116,75 ; 89,4), `C4` reculé de 1,2 mm pour laisser sortir la fiche.
+> - `L1` : **4,7 µH en boîtier 2520**, Murata DFE252012F-4R7M=P2, en (111,0 ; 103,6). `D2` (protection du 5 V) déplacée en (110,45 ; 90,9). Avec l'ancienne inductance de 4 × 4 mm et l'ancienne place de D2, la fiche du câble W03 ne pouvait pas entrer dans `J2` : la place a été revue en r22 pour la fiche à 8 broches, qui sort en biais au ras de la prise USB-C.
+> - Le script `outils/rond_r21b.py` garde la trace de cette retouche. Ne pas le relancer, elle est déjà dans le fichier.
+> - `J7` (GPS) : libre.
 
 Reproduction en KiCad 9 de la carte Waveshare **ESP32-S3-Touch-AMOLED-1.75(-G)** (écran AMOLED rond
 466×466 sur ESP32-S3R8), adaptée à l'instrument de bord KHEPRI :
@@ -22,8 +37,8 @@ Reproduction en KiCad 9 de la carte Waveshare **ESP32-S3-Touch-AMOLED-1.75(-G)**
   microSD en SDMMC 1 bit, USB-C natif, boutons BOOT et RESET.
 
 Le brochage ESP32 est **le même** que celui de la carte Waveshare (voir
-[`../../../IHM/documentation/ecran_rond_1.75/SYNTHESE_carte_1.75.md`](../../../IHM/documentation/ecran_rond_1.75/SYNTHESE_carte_1.75.md)),
-donc le code de [`IHM/code/ecran_rond_1.75`](../../../IHM/code/ecran_rond_1.75) tourne dessus avec
+[`../../../IHM/documentation/ecran_rond_1.75/SYNTHESE_carte_1.75.md`](https://github.com/bluesmart-robotics/khepri/blob/main/IHM/documentation/ecran_rond_1.75/SYNTHESE_carte_1.75.md)),
+donc le code de [`IHM/code/ecran_rond_1.75`](https://github.com/bluesmart-robotics/khepri/blob/main/IHM/code/ecran_rond_1.75) tourne dessus avec
 trois adaptations (voir § Firmware).
 
 État : **v0.2 — schéma complet (ERC = 0), netlist vérifiée, PCB Ø46 mm 4 couches avec empreintes,
@@ -41,8 +56,8 @@ nets, netclasses et placement optimisé sur les deux faces (DRC sans erreur). Ro
 | `peripheriques.kicad_sch` | TCA9554, PCF85063 + 32,768 kHz, microSD, connecteur GPS externe J7, trous M2 |
 | `ecran_rond_1.75.kicad_pcb` | PCB Ø46 mm, 4 couches (F.Cu / In1 GND / In2 GND / B.Cu), 1,0 mm, ENIG |
 | `lib/` | Symboles propres (ES8311, NS4150B ; LC76G conservé mais inutilisé) et `ecran_rond.3dshapes/` : modèles STEP simplifiés aux cotes constructeur pour les boîtiers absents de la bibliothèque KiCad (USB-C HRO TYPE-C-31-M-12, inductance NR4018, QFN-20 3×3 de l'ES8311, DFN-10 2,6×2,6 du PCF85063), générés par `generateur/models3d.py` |
-| `bom.csv` | Nomenclature (`;` comme séparateur) |
-| `netlist.txt`, `placement.csv` | Netlist de référence (vérifiée identique à celle exportée par KiCad) et placement des empreintes |
+| `archives/bom.csv` | Nomenclature (`;` comme séparateur) |
+| `netlist.txt`, `archives/placement.csv` | Netlist de référence (vérifiée identique à celle exportée par KiCad) et placement des empreintes |
 | `doc/schema.pdf`, `doc/placement_v0.2.png` | Schéma imprimé, aperçu du placement (faces F et B) |
 | `generateur/` | Scripts Python qui ont produit schéma et PCB (voir plus bas) |
 
@@ -72,30 +87,29 @@ JST J2 (+5V_IN) B5819W                                       ├─ perle ferrit
 | Rep. | Type | Brochage |
 |---|---|---|
 | J1 | USB-C 16P (HRO TYPE-C-31-M-12) | USB 2.0 natif ESP32-S3 (GPIO19/20), flash + logs ; CC 5,1 kΩ ; ESD USBLC6-2SC6 ; TVS SMF5.0A |
-| J2 | JST PH 2,0 mm 4 points | 1 = +5 V entrée · 2 = GND · 3 = **TX** (GPIO17, sortie ESP32) · 4 = **RX** (GPIO18) — vers la carte façade |
-| TP5 / TP6 (r16) | Pastilles CMS 1,5 × 1,5 mm, face F, à côté de J2 : (112,4 ; 114,1) et (111,6 ; 116,6) | **USB_P / USB_N** (côté prise de R7 / R8, donc derrière l'ESD D1) : paire torsadée soudée, venant de J102.2 / J102.1 de la carte façade (port 2 de son hub USB) |
+| J2 | JST GH 1,25 mm 8 points, couchée (r22) | 1 = USB_N · 2 = USB_P · 3 = +5 V entrée · 4 = GND · 5 = **TX** (GPIO17, sortie ESP32) · 6 = **RX** (GPIO18) — vers `J102` de la carte façade, broche à broche · 7 = SPK_P · 8 = SPK_N (haut-parleur) |
+| TP5 / TP6 (r16, **retirées en r21**, remplacées par J2 broches 1 et 2) | Pastilles CMS 1,5 × 1,5 mm, face F, à côté de J2 : (112,4 ; 114,1) et (111,6 ; 116,6) | **USB_P / USB_N** (côté prise de R7 / R8, donc derrière l'ESD D1) : paire torsadée soudée, venant de J102.2 / J102.1 de la carte façade (port 2 de son hub USB) |
 | J3 | Hirose FH26-31S-0.3SHW | Nappe de l'écran, brochage relevé sur le schéma Waveshare (pins 2-3, 5-6, 8-9, 19, 24 NC ; 21-23 et 26 = 3,3 V) |
-| J5 | Molex PicoBlade 1,25 mm 2P (= MX1.25) | Haut-parleur 8 Ω 2 W |
+| J5 | supprimé en r22 | Haut-parleur 8 Ω 1 W sur J2, broches 7 et 8 |
 | J6 | microSD Hirose DM3AT | SDMMC 1 bit (CMD GPIO1, CLK GPIO2, D0 GPIO3, D3/CS GPIO41) |
 | J7 | JST SH 1,0 mm 6 points (SM06B-SRSS-TB), face F, au bord | GPS externe : 1 = +3V3 · 2 = GND · 3 = SDA · 4 = SCL · 5 = GPS_RST (TCA9554 P7) · 6 = 1PPS (GPIO21) |
 | BT1 | Support CMS CR1220 (Linx BAT-HLD-012-SMT), côté écran | Sauvegarde de la RTC PCF85063 (plusieurs années, ≈ 0,25 µA) |
 | H1–H3 | Trous M2 | Positions provisoires, à caler sur la mécanique de l'instrument |
 
-**USB par la façade (r16).** La carte façade a un hub USB derrière sa prise USB-C : son port 2 arrive ici sur TP5 / TP6,
+**USB par la façade (r16).** La carte façade a un hub USB derrière sa prise USB-C : son port 2 arrive ici sur J2 (broches 1 et 2 ; TP5 / TP6 avant la r21),
 en parallèle de J1. L'ESP32-S3 se flashe donc depuis la façade, instrument fermé (USB-Serial/JTAG, reset automatique).
-J2 reste un PH 4 (la face F est pleine autour) ; le faisceau part d'un PH 6 côté façade :
+Depuis r22, J2 est un GH 8 et le câble est droit, broche à broche :
 
 | J102 (façade) | Fil | Ici |
 |---|---|---|
-| 1 | D− | TP6 (USB_N) |
-| 2 | D+ | TP5 (USB_P) |
-| 3 | +5 V | J2.1 |
-| 4 | GND | J2.2 |
-| 5 | TX du STM32 de la façade | J2.4 (RX, GPIO18) |
-| 6 | RX du STM32 de la façade | J2.3 (TX, GPIO17) |
+| 1 | D− | J2.1 (USB_N) |
+| 2 | D+ | J2.2 (USB_P) |
+| 3 | +5 V | J2.3 |
+| 4 | GND | J2.4 |
+| 5 | RX du STM32 de la façade (PB7) | J2.5 (TX, GPIO17) |
+| 6 | TX du STM32 de la façade (PB6) | J2.6 (RX, GPIO18) |
 
 - **Ne pas brancher J1 en même temps** que le câble de façade (deux hôtes sur la même paire).
-- Au prochain placement, passer J2 en PH 6 (même brochage que J102) pour supprimer les deux fils soudés.
 - Scripts : [`outils/rond_usb_r16_sch.py`](outils/rond_usb_r16_sch.py) (schéma, feuille MCU) et
   [`outils/rond_usb_r16.py`](outils/rond_usb_r16.py) (PCB). ERC 0 ; DRC ([`outils/drc_rond_r16.json`](outils/drc_rond_r16.json)) :
   8 avertissements de sérigraphie de plus, 2 non connectés de plus (TP5, TP6 à router vers R7 / R8 et D1).
@@ -133,6 +147,7 @@ TCA9554 : P3 = RTC_INT (pull-up 10 kΩ), P7 = GPS_RST ; P0–P2 et P4–P6 non u
   4 couches (ni piste, ni via, ni plan) = courtyard Espressif, 15 mm de chaque côté de l'antenne.
   Rien côté B sous les vias thermiques du pad central (GND) du module.
 - microSD : fente vers le bord (bas de la carte), contacts vers le centre.
+- **Pile BT1 (r24)** : support tourné de 180°, ouverture vers le bord de la carte, à l'opposé de la microSD ; aucune piste modifiée. Face + de la pile vers l'écran. La pile se met avant de coller l'entretoise et la dalle. Seule la microSD reste accessible ensuite, par l'encoche de la bague, repère en haut (r25).
 - Zones GND sur In1, In2, B.Cu et F.Cu (remplies).
 - Placement (voir `doc/placement_v0.2.png`) : gros composants placés par recuit simulé
   (`generateur/placer.py` : pas de chevauchement, connecteurs au bord, fente microSD vers
@@ -166,8 +181,8 @@ produit les feuilles de schéma, la bibliothèque projet, le `.kicad_pro`, la BO
 officielles (`symbols/` et `footprints/`) dont le chemin est en tête de `symlib.py` / `fplib.py`.
 `placer.py` optimise la position des gros composants (sortie `placement_big.json`, lue par
 `pcbgen.py`). Après génération, les composants de la face B sont retournés dans KiCad (le script
-les écrit tous côté F) : liste dans `placement.csv`, colonne `face`.
-Attention à la convention de rotation au retournement : pour une empreinte de `placement.csv` en face B
+les écrit tous côté F) : liste dans `archives/placement.csv`, colonne `face`.
+Attention à la convention de rotation au retournement : pour une empreinte de `archives/placement.csv` en face B
 avec la rotation *r*, la rotation finale dans KiCad (après retournement) doit valoir *r* ; avec
 `batch_move_components` (MCP KiCad) cela revient à demander `rotation = 180 − r` avec `layer = B.Cu`.
 `placer.py design_export.json SEED ITER [init.json REF1,REF2,…]` : la forme longue raffine un placement
